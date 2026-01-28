@@ -3,7 +3,7 @@ import SceneManager from "./SceneManager";
 
 export default class World {
     private sceneManager: SceneManager;
-    private truck: Truck;
+    public truck: Truck;
 
     constructor(sceneManager: SceneManager) {
         this.sceneManager = sceneManager;

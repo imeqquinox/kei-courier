@@ -13,4 +13,8 @@ export default class Truck {
 
         sceneManager.addMesh(this.mesh);
     }
+
+    public getMesh() {
+        return this.mesh;
+    }
 }
