@@ -8,7 +8,11 @@ class Main {
     constructor() {
         this.game = new Game();
         this.animate = this.animate.bind(this);
-        
+    }
+
+    async init() {
+        await this.game.init();
+
         requestAnimationFrame(this.animate);
     }
 
@@ -22,4 +26,5 @@ class Main {
     }
 }
 
-new Main();
+const main = new Main();
+main.init();
