@@ -22,13 +22,13 @@ export default class Truck extends Entity {
 
         if (this.input.isDown("KeyW")) forward = 1;
         if (this.input.isDown("KeyS")) forward = -1;
-        if (this.input.isDown("KeyA")) turn = 1;
-        if (this.input.isDown("KeyD")) turn = -1;
+        if (this.input.isDown("KeyA")) turn = -1;
+        if (this.input.isDown("KeyD")) turn = 1;
 
         this.model.rotation.y -= turn * this.rotationSpeed * deltaTime;
 
         if (forward !== 0) {
-            const direction = new Vector3(0, 0, forward);
+            const direction = new Vector3(0, 0, -forward);
             direction.applyEuler(this.model.rotation);
             this.model.position.add(direction.multiplyScalar(this.speed * deltaTime));
         }
